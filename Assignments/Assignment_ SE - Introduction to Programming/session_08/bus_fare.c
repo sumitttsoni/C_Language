@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-/* Prototypes (declarations) above main */
+
 int fare_for(int stops);
 void show_fare_chart(void);
 void count_passengers(void);
@@ -14,7 +14,7 @@ int highest_of_three(int a, int b, int c);
 int main()
 {
     int choice;
-    int fare = 86;               /* main's own fare, used in the discount demo */
+    int fare = 86;
     int a, b, c;
 
     do
@@ -61,8 +61,8 @@ int main()
                 printf("Highest fare: %d\n", highest_of_three(a, b, c));
                 break;
             case 9:
-                print_discounted(fare);                       /* function gets a COPY */
-                printf("Main's fare is still: %d\n", fare);   /* main's variable unchanged */
+                print_discounted(fare);                       
+                printf("Main's fare is still: %d\n", fare);   
                 break;
             default:
                 printf("\nTry again\n");
@@ -72,9 +72,6 @@ int main()
     return 0;
 }
 
-/* Definitions below main */
-
-/* Task 1: Rs.10 for the first stop plus Rs.4 for every extra stop */
 int fare_for(int stops)
 {
     return 10 + (stops - 1) * 4;
@@ -199,14 +196,13 @@ void print_ticket_border(void)
     }
 }
 
-/* Task 3: pass by value. fare here is only a copy of main's value. */
+
 void print_discounted(int fare)
 {
-    fare = fare * 75 / 100;      /* whole-number maths: 86 * 75 / 100 = 64 */
+    fare = fare * 75 / 100;
     printf("\nDiscounted fare (75%%): %d\n", fare);
 }
 
-/* Task 4: a function ends at the first return it reaches */
 int highest_of_three(int a, int b, int c)
 {
     if (a >= b && a >= c)
