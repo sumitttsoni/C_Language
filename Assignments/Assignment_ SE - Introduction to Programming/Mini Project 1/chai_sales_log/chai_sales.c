@@ -14,7 +14,6 @@ int main()
     const char *items[ITEMS] = {"Tea", "Coffee", "Samosa"};
     FILE *fp;
 
-    /* Load saved sales if the file exists */
     fp = fopen(FILE_NAME, "r");
     if (fp != NULL)
     {
@@ -61,7 +60,7 @@ int main()
                 for (j = 0; j < ITEMS; j++)
                 {
                     printf("Enter sale of %s :- ", items[j]);
-                    scanf("%d", &sold[day - 1][j]);   /* day 1 is stored in sold[0] */
+                    scanf("%d", &sold[day - 1][j]);
                 }
                 printf("Sales added for day %d.\n", day);
                 break;
@@ -125,7 +124,7 @@ int main()
                     {
                         fprintf(fp, "%d ", sold[i][j]);
                     }
-                    fprintf(fp, "\n");   /* one day per line */
+                    fprintf(fp, "\n");
                 }
                 fclose(fp);
                 printf("\nSales saved to %s\n", FILE_NAME);
@@ -148,7 +147,6 @@ int main()
 
                     printf("Day %d: ", i + 1);
 
-                    /* integer division rounds down */
                     for (k = 0; k < revenue / RUPEES_PER_STAR; k++)
                     {
                         printf("*");
