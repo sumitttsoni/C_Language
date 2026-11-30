@@ -1,0 +1,25 @@
+Debug run: input F and 3 hours (gcc 13.3.0, Linux)
+
+BEFORE FIX 1 (runtime error: & missing in scanf, first hour also charged)
+parking_fee_bugs.c: In function 'main':
+parking_fee_bugs.c:15:13: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]
+   15 |     scanf("%d", h);
+      |            ~^   ~
+      |             |   |
+      |             |   int
+      |             int *
+Program output:
+Enter vehicle type (T/F): Enter parked hours: DEBUG: before reading hours
+Segmentation fault (exit code 139)
+Finding: 'before' printed but 'after' did not, so scanf crashed. Fix: use &h.
+
+AFTER FIX 1, BEFORE FIX 2 (logic error)
+Enter vehicle type (T/F): Enter parked hours: DEBUG: before reading hours
+DEBUG: after reading hours, h = 3
+DEBUG: h = 3, f = 90
+Parking fee: Rs. 90
+Finding: h = 3 is correct but f = 90, so the formula charges the first hour. Fix: (h - 1) * rate.
+
+AFTER BOTH FIXES (temporary printf lines removed)
+Enter vehicle type (T/F): Enter parked hours: Parking fee: Rs. 60
+

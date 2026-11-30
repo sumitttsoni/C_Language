@@ -1,0 +1,25 @@
+Compiled with: gcc -Wall parking_fee_bugs.c (gcc 13.3.0)
+
+1. Line 9: error: expected ';' before 'scanf'
+   Cause: missing semicolon after printf
+2. Line 27: error: 'hh' undeclared (first use in this function); did you mean 'h'?
+   Cause: misspelt variable name
+3. Line 36: error: expected declaration or statement at end of input
+   Cause: missing closing brace of main
+
+Full compiler output:
+parking_fee_bugs.c: In function 'main':
+parking_fee_bugs.c:9:41: error: expected ';' before 'scanf'
+    9 |     printf("Enter vehicle type (T/F): ")
+      |                                         ^
+      |                                         ;
+   10 |     scanf(" %c", &t);
+      |     ~~~~~                                
+parking_fee_bugs.c:27:18: error: 'hh' undeclared (first use in this function); did you mean 'h'?
+   27 |             f = (hh - 1) * 10;
+      |                  ^~
+      |                  h
+parking_fee_bugs.c:27:18: note: each undeclared identifier is reported only once for each function it appears in
+parking_fee_bugs.c:36:5: error: expected declaration or statement at end of input
+   36 |     return 0;
+      |     ^~~~~~
